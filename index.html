@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>💖 Our Friendship 💖</title>
+
+<style>
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(to right, #ff9a9e, #fad0c4);
+  text-align: center;
+  padding: 20px;
+  color: #333;
+}
+
+h1 {
+  font-size: 30px;
+}
+
+.container {
+  background: white;
+  padding: 20px;
+  border-radius: 20px;
+  max-width: 400px;
+  margin: auto;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+input, select, button {
+  width: 90%;
+  padding: 12px;
+  margin: 8px;
+  border-radius: 10px;
+  border: none;
+  font-size: 14px;
+}
+
+button {
+  background: #ff4d6d;
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #ff1e4d;
+}
+
+.box {
+  background: #fff0f5;
+  margin-top: 10px;
+  padding: 10px;
+  border-radius: 10px;
+}
+
+.you {
+  border-left: 5px solid #ff4d6d;
+}
+
+.friend {
+  border-left: 5px solid #6a0dad;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>💌 Our Friendship 💌</h1>
+
+<div class="container">
+
+<input id="question" placeholder="Ask something juicy... 😏">
+
+<select id="person">
+  <option value="you">You 💁‍♀️</option>
+  <option value="friend">Friend 👯‍♀️</option>
+</select>
+
+<input id="answer" placeholder="Spill the tea... ☕">
+
+<button onclick="addQA()">Send 💕</button>
+
+<div id="output"></div>
+
+</div>
+
+<script>
+function addQA() {
+  let question = document.getElementById("question").value;
+  let answer = document.getElementById("answer").value;
+  let person = document.getElementById("person").value;
+
+  if(question === "" || answer === "") {
+    alert("Fill in everything!");
+    return;
+  }
+
+  let newBox = document.createElement("div");
+  newBox.className = "box " + person;
+
+  let name = person === "you" ? "You 💁‍♀️" : "Friend 👯‍♀️";
+
+  newBox.innerHTML =
+    "<b>" + name + "</b><br>" +
+    "<b>Q:</b> " + question + "<br>" +
+    "<
